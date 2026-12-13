@@ -28,13 +28,21 @@ A working, reproducible **Oil & Gas OT/ICS cybersecurity monitoring prototype** 
 
 ---
 
-## Quick Start (Windows PowerShell)
+## Quick Start
 
 ### Option A — One-Click Demo Launcher
+**Windows (PowerShell):**
 ```powershell
 cd ot-ai-security
 .\scripts\start_demo.ps1
 ```
+
+**Linux / macOS (Bash):**
+```bash
+cd ot-ai-security
+./scripts/start_demo.sh
+```
+*(Automatically creates `.venv` and installs dependencies on first run if needed, launches FastAPI + Streamlit, opens the slide deck, and stops cleanly on `Ctrl+C`.)*
 This launches:
 - **FastAPI Backend & OpenAPI Docs:** `http://127.0.0.1:8000/docs`
 - **Streamlit SOC Dashboard:** `http://127.0.0.1:8501`
