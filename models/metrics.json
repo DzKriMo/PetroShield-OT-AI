@@ -1,0 +1,480 @@
+{
+  "evaluated_at_utc": "2026-12-13T17:02:43Z",
+  "dataset_splits": {
+    "train_rows": 5805,
+    "train_sessions": 76,
+    "val_rows": 1780,
+    "val_sessions": 23,
+    "test_rows": 2247,
+    "test_sessions": 30,
+    "session_leakage_verified_zero": true
+  },
+  "models": {
+    "isolation_forest": {
+      "accuracy": 0.9154,
+      "precision": 0.7321,
+      "recall": 0.8107,
+      "f1_score": 0.7694,
+      "false_positive_rate": 0.0625,
+      "roc_auc": 0.9492,
+      "confusion_matrix": [
+        [
+          1740,
+          116
+        ],
+        [
+          74,
+          317
+        ]
+      ],
+      "labels": [
+        "normal",
+        "attack"
+      ],
+      "counts": {
+        "tn": 1740,
+        "fp": 116,
+        "fn": 74,
+        "tp": 317
+      },
+      "model_name": "Isolation Forest",
+      "task": "anomaly_detection",
+      "batch_latency_ms": 347.591,
+      "per_event_latency_ms": 54.5823,
+      "throughput_events_per_sec": 6464.5
+    },
+    "one_class_svm": {
+      "accuracy": 0.9844,
+      "precision": 0.9178,
+      "recall": 1.0,
+      "f1_score": 0.9572,
+      "false_positive_rate": 0.0189,
+      "roc_auc": 0.9972,
+      "confusion_matrix": [
+        [
+          1821,
+          35
+        ],
+        [
+          0,
+          391
+        ]
+      ],
+      "labels": [
+        "normal",
+        "attack"
+      ],
+      "counts": {
+        "tn": 1821,
+        "fp": 35,
+        "fn": 0,
+        "tp": 391
+      },
+      "model_name": "One-Class SVM",
+      "task": "anomaly_detection",
+      "batch_latency_ms": 180.359,
+      "per_event_latency_ms": 0.6961,
+      "throughput_events_per_sec": 12458.5
+    },
+    "neural_autoencoder": {
+      "accuracy": 0.9484,
+      "precision": 0.7871,
+      "recall": 0.9642,
+      "f1_score": 0.8667,
+      "false_positive_rate": 0.055,
+      "roc_auc": 0.9871,
+      "confusion_matrix": [
+        [
+          1754,
+          102
+        ],
+        [
+          14,
+          377
+        ]
+      ],
+      "labels": [
+        "normal",
+        "attack"
+      ],
+      "counts": {
+        "tn": 1754,
+        "fp": 102,
+        "fn": 14,
+        "tp": 377
+      },
+      "model_name": "Neural Autoencoder",
+      "task": "anomaly_detection",
+      "batch_latency_ms": 7.245,
+      "per_event_latency_ms": 0.4432,
+      "throughput_events_per_sec": 310153.5
+    },
+    "random_forest": {
+      "model_name": "Random Forest",
+      "task": "attack_classification",
+      "accuracy": 0.9991,
+      "precision": 1.0,
+      "recall": 0.9974,
+      "f1_score": 0.9987,
+      "false_positive_rate": 0.0,
+      "roc_auc": 1.0,
+      "macro_precision": 0.9978,
+      "macro_recall": 0.9959,
+      "macro_f1": 0.9968,
+      "weighted_f1": 0.9991,
+      "binary_confusion_matrix": [
+        [
+          1856,
+          0
+        ],
+        [
+          1,
+          390
+        ]
+      ],
+      "confusion_matrix": [
+        [
+          1856,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          63,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          74,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          66,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          57,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          49,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ],
+      "labels": [
+        "normal",
+        "unauthorized_write",
+        "rogue_device",
+        "register_scan",
+        "unusual_function_code",
+        "command_flood",
+        "process_manipulation"
+      ],
+      "per_class": {
+        "normal": {
+          "precision": 0.9995,
+          "recall": 1.0,
+          "f1_score": 0.9997,
+          "support": 1856
+        },
+        "unauthorized_write": {
+          "precision": 1.0,
+          "recall": 0.9844,
+          "f1_score": 0.9921,
+          "support": 64
+        },
+        "rogue_device": {
+          "precision": 1.0,
+          "recall": 0.9867,
+          "f1_score": 0.9933,
+          "support": 75
+        },
+        "register_scan": {
+          "precision": 0.9851,
+          "recall": 1.0,
+          "f1_score": 0.9925,
+          "support": 66
+        },
+        "unusual_function_code": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 57
+        },
+        "command_flood": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 49
+        },
+        "process_manipulation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 80
+        }
+      },
+      "batch_latency_ms": 520.237,
+      "per_event_latency_ms": 58.3851,
+      "throughput_events_per_sec": 4319.2
+    },
+    "xgboost": {
+      "model_name": "XGBoost",
+      "task": "attack_classification",
+      "accuracy": 0.9991,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "roc_auc": 1.0,
+      "macro_precision": 0.9958,
+      "macro_recall": 0.9962,
+      "macro_f1": 0.9959,
+      "weighted_f1": 0.9991,
+      "binary_confusion_matrix": [
+        [
+          1856,
+          0
+        ],
+        [
+          0,
+          391
+        ]
+      ],
+      "confusion_matrix": [
+        [
+          1856,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          64,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          73,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          66,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          57,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          49,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ],
+      "labels": [
+        "normal",
+        "unauthorized_write",
+        "rogue_device",
+        "register_scan",
+        "unusual_function_code",
+        "command_flood",
+        "process_manipulation"
+      ],
+      "per_class": {
+        "normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1856
+        },
+        "unauthorized_write": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 64
+        },
+        "rogue_device": {
+          "precision": 1.0,
+          "recall": 0.9733,
+          "f1_score": 0.9865,
+          "support": 75
+        },
+        "register_scan": {
+          "precision": 0.9706,
+          "recall": 1.0,
+          "f1_score": 0.9851,
+          "support": 66
+        },
+        "unusual_function_code": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 57
+        },
+        "command_flood": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 49
+        },
+        "process_manipulation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 80
+        }
+      },
+      "batch_latency_ms": 195.025,
+      "per_event_latency_ms": 1.3973,
+      "throughput_events_per_sec": 11521.6
+    }
+  },
+  "global_shap_importance": [
+    {
+      "feature": "inter_arrival_sec",
+      "label": "Packet Inter-Arrival Time (s)",
+      "mean_abs_shap": 0.76978
+    },
+    {
+      "feature": "is_unknown_src_ip",
+      "label": "Unrecognized Source IP on OT Subnet",
+      "mean_abs_shap": 0.45492
+    },
+    {
+      "feature": "is_unusual_fc",
+      "label": "Rare / Diagnostic Function Code",
+      "mean_abs_shap": 0.39679
+    },
+    {
+      "feature": "is_unauthorized_writer",
+      "label": "Unauthorized Host Issuing PLC Write",
+      "mean_abs_shap": 0.39064
+    },
+    {
+      "feature": "pump_zscore",
+      "label": "Pump RPM Deviation (sigma)",
+      "mean_abs_shap": 0.3441
+    },
+    {
+      "feature": "pump_rpm",
+      "label": "Booster Pump Speed (RPM)",
+      "mean_abs_shap": 0.23185
+    },
+    {
+      "feature": "rolling_iat_mean",
+      "label": "Rolling Mean Inter-Arrival Time (s)",
+      "mean_abs_shap": 0.22313
+    },
+    {
+      "feature": "req_rate_window",
+      "label": "Burst Request Rate (req/s)",
+      "mean_abs_shap": 0.2201
+    },
+    {
+      "feature": "function_code",
+      "label": "Modbus Function Code",
+      "mean_abs_shap": 0.13407
+    },
+    {
+      "feature": "register_count",
+      "label": "Requested Register Count",
+      "mean_abs_shap": 0.11964
+    },
+    {
+      "feature": "register_address",
+      "label": "Target Register Address",
+      "mean_abs_shap": 0.07708
+    },
+    {
+      "feature": "valve_zscore",
+      "label": "Valve Position Deviation (sigma)",
+      "mean_abs_shap": 0.07218
+    },
+    {
+      "feature": "valve_position_pct",
+      "label": "Discharge Valve Position (%)",
+      "mean_abs_shap": 0.05355
+    },
+    {
+      "feature": "rolling_reg_jump",
+      "label": "Register Address Sweep Step",
+      "mean_abs_shap": 0.04497
+    },
+    {
+      "feature": "flow_zscore",
+      "label": "Oil Flow Deviation (sigma)",
+      "mean_abs_shap": 0.0376
+    }
+  ]
+}

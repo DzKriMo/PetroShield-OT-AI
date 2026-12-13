@@ -1,0 +1,2 @@
+"""Modular FastAPI routes package."""
+

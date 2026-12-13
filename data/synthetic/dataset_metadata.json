@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-12-13T17:02:20Z",
+  "random_seed": 42,
+  "synthetic_disclosure": "100% synthetic OT/ICS dataset generated via coupled Oil & Gas separator/pipeline physics and Modbus TCP behavioral simulation. Never presented as real plant captures.",
+  "anti_leakage_policy": "Strict session-grouped Train/Val/Test splitting; rolling windows reset per session_id.",
+  "assumptions": [
+    "Oil & Gas plant modeled as Purdue Levels 0-3 with 3 PLCs, 1 HMI, 1 read-only SCADA Historian, and 1 Engineering Workstation.",
+    "Normal polling intervals follow Gaussian distributions around 1.0s (HMI) and 2.0s (SCADA) with bounded jitter.",
+    "Authorized Modbus writes originate exclusively from HMI-01 and ENG-WS-01 to approved setpoint registers.",
+    "Physical oil flow obeys a nonlinear coupling to discharge valve opening, booster pump RPM, and separator pressure.",
+    "Monitoring is strictly passive (SPAN/TAP architecture); zero traffic blocking or control-loop interference."
+  ],
+  "splits": {
+    "train": {
+      "rows": 5805,
+      "sessions": 76,
+      "attack_rows": 914,
+      "normal_rows": 4891,
+      "class_distribution": {
+        "normal": 4891,
+        "process_manipulation": 186,
+        "register_scan": 171,
+        "rogue_device": 151,
+        "unauthorized_write": 148,
+        "unusual_function_code": 133,
+        "command_flood": 125
+      },
+      "path": "C:\\Users\\krimo\\OneDrive\\Desktop\\3CS\\AI for cys\\Project\\ot-ai-security\\data\\synthetic\\train.csv"
+    },
+    "val": {
+      "rows": 1780,
+      "sessions": 23,
+      "attack_rows": 265,
+      "normal_rows": 1515,
+      "class_distribution": {
+        "normal": 1515,
+        "register_scan": 54,
+        "rogue_device": 46,
+        "unauthorized_write": 46,
+        "process_manipulation": 45,
+        "unusual_function_code": 38,
+        "command_flood": 36
+      },
+      "path": "C:\\Users\\krimo\\OneDrive\\Desktop\\3CS\\AI for cys\\Project\\ot-ai-security\\data\\synthetic\\val.csv"
+    },
+    "test": {
+      "rows": 2247,
+      "sessions": 30,
+      "attack_rows": 391,
+      "normal_rows": 1856,
+      "class_distribution": {
+        "normal": 1856,
+        "process_manipulation": 80,
+        "rogue_device": 75,
+        "register_scan": 66,
+        "unauthorized_write": 64,
+        "unusual_function_code": 57,
+        "command_flood": 49
+      },
+      "path": "C:\\Users\\krimo\\OneDrive\\Desktop\\3CS\\AI for cys\\Project\\ot-ai-security\\data\\synthetic\\test.csv"
+    }
+  },
+  "demo_pcap": "C:\\Users\\krimo\\OneDrive\\Desktop\\3CS\\AI for cys\\Project\\ot-ai-security\\data\\raw\\oil_gas_killchain_demo.pcap"
+}

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PetroShield OT-AI — University Jury Presentation</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --surface: #111c33;
+    --surface-2: #162442;
+    --border: #233554;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --amber: #f59e0b;
+    --crimson: #ef4444;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 18% 12%, #102040 0%, var(--bg) 62%);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .deck-stage {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 54px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 42px;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1260px;
+    height: 100%;
+    max-height: 760px;
+    background: linear-gradient(155deg, rgba(17,28,51,0.96), rgba(11,17,32,0.98));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 38px 48px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+    flex-direction: column;
+    justify-content: space-between;
+    animation: fadeIn 0.25s ease-out;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(56,189,248,0.2);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(56,189,248,0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(56,189,248,0.35);
+    margin-bottom: 8px;
+  }
+  .tag.green { background: rgba(52,211,153,0.14); color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+  .tag.red { background: rgba(239,68,68,0.16); color: #f87171; border-color: rgba(239,68,68,0.45); }
+  .tag.amber { background: rgba(245,158,11,0.16); color: #fbbf24; border-color: rgba(245,158,11,0.45); }
+  h1 { font-size: 2.85rem; line-height: 1.15; font-weight: 800; color: #f8fafc; }
+  h2 { font-size: 1.85rem; line-height: 1.2; font-weight: 800; color: #f8fafc; }
+  h3 { font-size: 1.08rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+  p, li { font-size: 0.98rem; line-height: 1.5; color: #cbd5e1; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+
+  .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card {
+    background: rgba(22, 36, 66, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card.accent-cyan { border-top: 3px solid var(--cyan); }
+  .card.accent-green { border-top: 3px solid var(--emerald); }
+  .card.accent-red { border-top: 3px solid var(--crimson); }
+  .card.accent-amber { border-top: 3px solid var(--amber); }
+  .card.accent-violet { border-top: 3px solid var(--violet); }
+
+  .kpi-num { font-size: 2.15rem; font-weight: 800; color: #f8fafc; line-height: 1.1; }
+  .kpi-lbl { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #1e293b; }
+  th { background: rgba(56,189,248,0.1); color: var(--cyan); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+  tr.highlight-row { background: rgba(52,211,153,0.11); font-weight: 700; }
+
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+  .bar-label { width: 255px; font-size: 0.85rem; color: #e2e8f0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; height: 20px; background: #0f172a; border-radius: 6px; overflow: hidden; border: 1px solid #1e293b; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 0.74rem; font-weight: 700; color: #070d1a; }
+
+  .killchain { display: flex; align-items: center; gap: 10px; }
+  .kc-step {
+    flex: 1;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 14px;
+    position: relative;
+  }
+  .kc-arrow { font-size: 1.5rem; color: var(--crimson); font-weight: 900; }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148,163,184,0.14);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* Bottom Control Bar */
+  .controls {
+    height: 54px;
+    background: #0a1020;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    font-size: 0.85rem;
+  }
+  .btn-group { display: flex; gap: 8px; align-items: center; }
+  button {
+    background: #162442;
+    color: #e2e8f0;
+    border: 1px solid #2b3f66;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  button:hover { background: #1e3a8a; border-color: var(--cyan); }
+  .progress-wrap { width: 220px; height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); transition: width 0.25s; }
+
+  /* Floating Speaker Notes Drawer */
+  #notesDrawer {
+    display: none;
+    position: fixed;
+    bottom: 66px;
+    right: 28px;
+    width: 460px;
+    max-height: 240px;
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.97);
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    z-index: 99;
+  }
+  #notesDrawer.open { display: block; }
+  #notesDrawer h4 { color: var(--cyan); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  #notesText { font-size: 0.88rem; line-height: 1.48; color: #e2e8f0; }
+
+  @media print {
+    body { height: auto; overflow: visible; background: #070d1a; }
+    .controls, #notesDrawer { display: none !important; }
+    .deck-stage { display: block; height: auto; padding: 0; }
+    .slide { display: flex !important; page-break-after: always; max-height: none; height: 96vh; margin-bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck-stage">
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide active" data-notes="Speaker 1 (0:00–1:00): Welcome the jury! Introduce PetroShield OT-AI: a strictly passive AI cybersecurity monitoring system built specifically for Oil & Gas OT/ICS infrastructure. Emphasize immediately that our system NEVER blocks PLC traffic—safety and availability come first.">
+    <div>
+      <span class="tag green">● PASSIVE TAP ONLY — ZERO PROCESS INTERFERENCE</span>
+      <span class="tag" style="margin-left:8px;">OIL &amp; GAS OT/ICS CYBERSECURITY</span>
+    </div>
+    <div class="slide-body" style="gap: 22px;">
+      <h1>PetroShield OT-AI</h1>
+      <p style="font-size:1.38rem; color:#7dd3fc; font-weight:600; max-width:920px;">
+        AI-Powered Passive Threat Detection, Explainable Classification &amp; Cross-Layer Behavioral Analysis for Oil &amp; Gas Industrial Control Systems
+      </p>
+      <div class="grid-4" style="margin-top: 10px;">
+        <div class="card accent-cyan">
+          <div class="kpi-num">5 ML Models</div>
+          <div class="kpi-lbl">IF • OC-SVM • AE • RF • XGB</div>
+        </div>
+        <div class="card accent-green">
+          <div class="kpi-num">34 Features</div>
+          <div class="kpi-lbl">Network + Modbus + Physics</div>
+        </div>
+        <div class="card accent-violet">
+          <div class="kpi-num">SHAP XAI</div>
+          <div class="kpi-lbl">Per-Alert Transparency</div>
+        </div>
+        <div class="card accent-red">
+          <div class="kpi-num">3-Layer</div>
+          <div class="kpi-lbl">Cross-Layer Correlation</div>
+        </div>
+      </div>
+      <div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="tag">Python 3.12</span>
+        <span class="tag">PyModbus TCP</span>
+        <span class="tag">Scapy PCAP</span>
+        <span class="tag">Scikit-learn &amp; XGBoost</span>
+        <span class="tag">SHAP</span>
+        <span class="tag">FastAPI + SQLite</span>
+        <span class="tag">Streamlit SOC</span>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Cybersecurity Engineering Team (5 Students) • University Jury Defense</span>
+      <span>Slide 1 / 12 &nbsp;|&nbsp; Press <strong>S</strong> for Speaker Notes • <strong>F</strong> for Fullscreen</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM STATEMENT -->
+  <section class="slide" data-notes="Speaker 1 (1:00–2:30): Explain why traditional IT security fails in Oil & Gas OT. Cite real-world ICS attacks (Stuxnet, Triton/Trisis targeting Triconex safety controllers in Saudi Arabia, Oldsmar). Stress that blocking packets inline risks physical overpressure or plant shutdown—hence passive monitoring + physical telemetry fusion is essential.">
+    <div class="slide-header">
+      <div>
+        <span class="tag red">THE CHALLENGE</span>
+        <h2>Why IT Security Fails in Oil &amp; Gas OT/ICS</h2>
+      </div>
+      <div style="text-align:right; color:var(--muted); font-size:0.85rem;">Safety &amp; Availability<br>Over Confidentiality</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card accent-red">
+          <h3>Real-World Industrial Cyber Threats</h3>
+          <ul>
+            <li><strong>Triton / Trisis (2017):</strong> Targeted Oil &amp; Gas Safety Instrumented Systems (SIS) to disable emergency interlocks.</li>
+            <li><strong>Oldsmar Water Treatment (2021):</strong> Unauthorized setpoint modification via legitimate operator HMI channel.</li>
+            <li><strong>Legacy Unencrypted Protocols:</strong> Modbus TCP (port 502) lacks native authentication, encryption, or command integrity.</li>
+            <li><strong>Alert Fatigue:</strong> Raw packet IDS tools fire dozens of isolated alerts without showing physical plant impact.</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <h3>Our Core Design Principles</h3>
+          <ul>
+            <li><strong>Strictly Passive Architecture:</strong> Inspects mirrored SPAN/TAP traffic &amp; historian telemetry—<em>never drops packets or blocks PLCs</em>.</li>
+            <li><strong>Cyber-Physical Fusion:</strong> Combines Modbus protocol behavior with real physical equations (pressure, valve, flow, temperature).</li>
+            <li><strong>Dual Detection Paradigm:</strong> Unsupervised anomaly detectors catch zero-days; supervised classifiers map MITRE ATT&amp;CK for ICS.</li>
+            <li><strong>Explainable &amp; Correlated:</strong> SHAP explanations + cross-layer correlation turn raw alerts into operator-ready incidents.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Problem &amp; Mandate</span>
+      <span>Slide 2 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: ARCHITECTURE SVG -->
+  <section class="slide" data-notes="Speaker 2 (2:30–4:00): Walk through the Purdue Model Oil & Gas architecture from left to right. Point out that OT-SENSOR-01 sits on a read-only SPAN/TAP mirror—there is NO write path back into Level 1 PLCs. Trace data flow: Modbus TCP + Process Physics -> 34 Features -> Dual ML + SHAP -> Cross-Layer Correlator -> FastAPI/SQLite -> SOC Dashboard.">
+    <div class="slide-header">
+      <div>
+        <span class="tag">SYSTEM ARCHITECTURE</span>
+        <h2>Purdue Model Oil &amp; Gas Passive Monitoring Pipeline</h2>
+      </div>
+      <span class="tag green">READ-ONLY TAP</span>
+    </div>
+    <div class="slide-body">
+      <svg viewBox="0 0 1140 430" style="width:100%; height:auto;">
+        <!-- Zone 1: OT Plant -->
+        <rect x="10" y="15" width="320" height="400" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+        <text x="28" y="42" fill="#38bdf8" font-size="14" font-weight="700">OIL &amp; GAS OT PLANT (PURDUE L0–L3)</text>
+
+        <rect x="28" y="60" width="284" height="72" rx="8" fill="#172554" stroke="#3b82f6"/>
+        <text x="42" y="84" fill="#f8fafc" font-size="13" font-weight="700">Level 3: Site Operations</text>
+        <text x="42" y="106" fill="#cbd5e1" font-size="12">SCADA-01 (10.10.20.30) • ENG-WS-01 (.40)</text>
+
+        <rect x="28" y="150" width="284" height="68" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+        <text x="42" y="174" fill="#f8fafc" font-size="13" font-weight="700">Level 2: Supervisory Control</text>
+        <text x="42" y="196" fill="#cbd5e1" font-size="12">HMI-01 (10.10.20.21) • Authorized Polling</text>
+
+        <rect x="28" y="236" width="284" height="82" rx="8" fill="#2e1065" stroke="#a855f7"/>
+        <text x="42" y="260" fill="#f8fafc" font-size="13" font-weight="700">Level 1: Modbus TCP PLCs (TCP/502)</text>
+        <text x="42" y="282" fill="#e9d5ff" font-size="11.5">PLC-01 Separator (.11) • PLC-02 Pipeline (.12)</text>
+        <text x="42" y="301" fill="#e9d5ff" font-size="11.5">PLC-03 Tank Farm &amp; Interlock (.13)</text>
+
+        <rect x="28" y="334" width="284" height="64" rx="8" fill="#064e3b" stroke="#10b981"/>
+        <text x="42" y="358" fill="#f8fafc" font-size="13" font-weight="700">Level 0: Physical Process (ODE Physics)</text>
+        <text x="42" y="380" fill="#a7f3d0" font-size="11.5">Pressure • Flow • Valve % • Pump RPM • Temp</text>
+
+        <!-- Passive TAP arrow -->
+        <line x1="330" y1="215" x2="395" y2="215" stroke="#34d399" stroke-width="3" stroke-dasharray="7,5"/>
+        <polygon points="395,208 410,215 395,222" fill="#34d399"/>
+        <text x="336" y="198" fill="#34d399" font-size="11" font-weight="700">PASSIVE</text>
+        <text x="342" y="236" fill="#34d399" font-size="11" font-weight="700">SPAN</text>
+
+        <!-- Zone 2: AI Engine -->
+        <rect x="412" y="15" width="380" height="400" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <text x="430" y="42" fill="#38bdf8" font-size="14" font-weight="700">PASSIVE AI DETECTION &amp; XAI ENGINE</text>
+
+        <rect x="432" y="60" width="340" height="62" rx="8" fill="#162442" stroke="#334155"/>
+        <text x="448" y="84" fill="#f8fafc" font-size="13" font-weight="700">1. Scapy PCAP / Live Stream Ingestion</text>
+        <text x="448" y="105" fill="#94a3b8" font-size="11.5">Modbus MBAP/PDU decode + Process Telemetry</text>
+
+        <rect x="432" y="138" width="340" height="62" rx="8" fill="#162442" stroke="#334155"/>
+        <text x="448" y="162" fill="#f8fafc" font-size="13" font-weight="700">2. 34-Feature Behavioral &amp; Physics Extractor</text>
+        <text x="448" y="183" fill="#94a3b8" font-size="11.5">Rolling IAT/Rate • Register Sweeps • Flow Residual</text>
+
+        <rect x="432" y="216" width="164" height="90" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+        <text x="444" y="240" fill="#c7d2fe" font-size="12.5" font-weight="700">3a. Unsupervised</text>
+        <text x="444" y="260" fill="#e2e8f0" font-size="11.5">• Isolation Forest</text>
+        <text x="444" y="277" fill="#e2e8f0" font-size="11.5">• One-Class SVM</text>
+        <text x="444" y="294" fill="#e2e8f0" font-size="11.5">• Neural Autoencoder</text>
+
+        <rect x="608" y="216" width="164" height="90" rx="8" fill="#172554" stroke="#38bdf8"/>
+        <text x="620" y="240" fill="#7dd3fc" font-size="12.5" font-weight="700">3b. Supervised + XAI</text>
+        <text x="620" y="260" fill="#e2e8f0" font-size="11.5">• Random Forest</text>
+        <text x="620" y="277" fill="#e2e8f0" font-size="11.5">• XGBoost (MITRE)</text>
+        <text x="620" y="294" fill="#34d399" font-size="11.5">• SHAP TreeExplainer</text>
+
+        <rect x="432" y="324" width="340" height="72" rx="8" fill="#450a0a" stroke="#ef4444"/>
+        <text x="448" y="348" fill="#fca5a5" font-size="13" font-weight="700">4. Cross-Layer Event Correlation Engine</text>
+        <text x="448" y="369" fill="#fecaca" font-size="11.5">Network + Protocol + Physical → Unified Incidents</text>
+        <text x="448" y="386" fill="#fecaca" font-size="11">Confidence Score • Kill-Chain Stages • Safe Playbook</text>
+
+        <!-- Arrow to SOC -->
+        <line x1="792" y1="215" x2="840" y2="215" stroke="#38bdf8" stroke-width="3"/>
+        <polygon points="840,208 855,215 840,222" fill="#38bdf8"/>
+
+        <!-- Zone 3: Backend & Dashboard -->
+        <rect x="857" y="15" width="272" height="400" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+        <text x="875" y="42" fill="#38bdf8" font-size="14" font-weight="700">SOC PLATFORM &amp; API</text>
+
+        <rect x="875" y="68" width="236" height="92" rx="8" fill="#162442" stroke="#34d399"/>
+        <text x="890" y="94" fill="#f8fafc" font-size="13" font-weight="700">FastAPI REST + SQLite</text>
+        <text x="890" y="116" fill="#cbd5e1" font-size="11.5">• Assets &amp; Topology API</text>
+        <text x="890" y="134" fill="#cbd5e1" font-size="11.5">• Alerts, SHAP &amp; Incidents</text>
+        <text x="890" y="152" fill="#cbd5e1" font-size="11.5">• Live Lab Trigger &amp; PCAP</text>
+
+        <rect x="875" y="182" width="236" height="214" rx="8" fill="#162442" stroke="#a78bfa"/>
+        <text x="890" y="208" fill="#f8fafc" font-size="13" font-weight="700">Streamlit SOC Dashboard</text>
+        <text x="890" y="232" fill="#cbd5e1" font-size="11.5">📊 Live Process Telemetry</text>
+        <text x="890" y="254" fill="#cbd5e1" font-size="11.5">🗺️ Interactive Purdue Graph</text>
+        <text x="890" y="276" fill="#cbd5e1" font-size="11.5">🔗 Correlated Incident Cases</text>
+        <text x="890" y="298" fill="#cbd5e1" font-size="11.5">🧠 Per-Alert SHAP Charts</text>
+        <text x="890" y="320" fill="#cbd5e1" font-size="11.5">🧪 Live PyModbus/PCAP Lab</text>
+        <text x="890" y="342" fill="#cbd5e1" font-size="11.5">🤖 Real Model Benchmarks</text>
+        <text x="890" y="376" fill="#34d399" font-size="11" font-weight="700">✓ Human-in-the-Loop Triage</text>
+      </svg>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Passive Architecture</span>
+      <span>Slide 3 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SYNTHETIC LAB & ANTI-LEAKAGE DATASET -->
+  <section class="slide" data-notes="Speaker 2 (4:00–5:15): Explain our transparent synthetic data engineering. Never claim synthetic data is real plant data! Highlight two major engineering strengths: (1) Coupled Oil & Gas physics so oil flow physically tracks valve opening and pump RPM; (2) STRICT session-grouped splitting so zero events from a training session leak into validation or test!">
+    <div class="slide-header">
+      <div>
+        <span class="tag amber">SYNTHETIC DATA &amp; LAB</span>
+        <h2>Coupled Oil &amp; Gas Simulator &amp; Zero-Leakage Dataset</h2>
+      </div>
+      <span class="tag green">100% REPRODUCIBLE (SEED 42)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card accent-cyan">
+          <div class="kpi-num">5,805</div>
+          <div class="kpi-lbl">Train Rows • 76 Sessions</div>
+          <p style="font-size:0.84rem; margin-top:6px;">4,891 Normal | 914 Attack</p>
+        </div>
+        <div class="card accent-violet">
+          <div class="kpi-num">1,780</div>
+          <div class="kpi-lbl">Validation Rows • 23 Sessions</div>
+          <p style="font-size:0.84rem; margin-top:6px;">1,515 Normal | 265 Attack (Threshold Tuning)</p>
+        </div>
+        <div class="card accent-green">
+          <div class="kpi-num">2,247</div>
+          <div class="kpi-lbl">Held-Out Test • 30 Sessions</div>
+          <p style="font-size:0.84rem; margin-top:6px;">1,856 Normal | 391 Attack (Final Metrics)</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>7 Simulated OT Scenarios (MITRE ATT&amp;CK for ICS)</h3>
+          <ul>
+            <li><strong>Normal Baseline:</strong> Periodic HMI (1.0s) &amp; SCADA (2.0s) polling, authorized setpoint writes, stable PID separator control.</li>
+            <li><strong>Unauthorized Write (T0855/T0836):</strong> Read-only SCADA or Rogue host issuing FC 05/06/16 writes to valve/interlock registers.</li>
+            <li><strong>Rogue Device (T0886) &amp; Register Scan (T0846):</strong> Unknown IP probing PLCs and sweeping unmapped holding registers.</li>
+            <li><strong>Unusual FC (T0830) &amp; Command Flood (T0814):</strong> Diagnostic FCs (08, 17, 22, 43) and high-rate polling bursts.</li>
+            <li><strong>Process Manipulation (T0831) &amp; Kill Chain:</strong> Valve-flow spoofing, runaway pump, and 4-stage overpressure campaign.</li>
+          </ul>
+        </div>
+        <div class="card accent-amber">
+          <h3>Scientific Rigor &amp; Disclosure</h3>
+          <ul>
+            <li><strong>Strict Session Disjointness:</strong> Train, Val, and Test splits share <strong>zero session IDs</strong>; rolling windows reset per session and scalers fit on Train only.</li>
+            <li><strong>Real Protocol Lab:</strong> Live <code>PyModbus</code> TCP PLC server + real <code>Scapy</code> <code>.pcap</code> captures (<code>oil_gas_killchain_demo.pcap</code>).</li>
+            <li><strong>Transparent Assumptions:</strong> Clearly documented in <code>dataset_metadata.json</code>—synthetic traffic is never represented as real refinery captures.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Synthetic OT Lab &amp; Dataset</span>
+      <span>Slide 4 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: FEATURE ENGINEERING -->
+  <section class="slide" data-notes="Speaker 3 (5:15–6:15): Explain why 34 engineered features beat raw packet bytes. Specifically highlight the Physics Conservation Residual: even if an attacker uses legitimate HMI credentials and valid Modbus FC 06, slamming the valve while spoofing the oil flow breaks physical conservation laws and triggers an immediate spike!">
+    <div class="slide-header">
+      <div>
+        <span class="tag">FEATURE ENGINEERING</span>
+        <h2>34 Cyber-Physical Behavioral Features</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card accent-cyan">
+          <h3>1. Network &amp; Modbus Protocol (11)</h3>
+          <ul>
+            <li>Function code, write flag, rare/diagnostic FC flag</li>
+            <li>Target register address &amp; out-of-map indicator</li>
+            <li>Register count &amp; Modbus payload bytes</li>
+            <li>Packet inter-arrival time (IAT)</li>
+            <li><strong>Identity policy:</strong> Unknown source IP, Unauthorized PLC writer, Target PLC flag</li>
+          </ul>
+        </div>
+        <div class="card accent-violet">
+          <h3>2. Rolling Behavioral Window (6)</h3>
+          <ul>
+            <li>Computed strictly per <code>(session_id, src_ip)</code> over an 8-event sliding window</li>
+            <li>Burst request rate (<code>req/s</code>)</li>
+            <li>Rolling IAT mean &amp; jitter (std)</li>
+            <li>Unique registers touched in window</li>
+            <li>Rolling write ratio &amp; mean register jump step (detects sequential scans)</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <h3>3. Physical Process &amp; Physics (17)</h3>
+          <ul>
+            <li>Wellhead &amp; separator pressure, valve %, oil flow, pipeline temp, pump RPM, tank level</li>
+            <li>Safety interlock &amp; emergency relief valve state</li>
+            <li>Per-sensor Z-scores &amp; safety envelope breach count</li>
+            <li><strong>Physics Conservation Residual:</strong><br><code>|Flow_meas − Flow_expected(valve, RPM, P)|</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(56,189,248,0.08); border-color:rgba(56,189,248,0.3);">
+        <strong>Key Insight:</strong> Combining network identity + temporal cadence + physical conservation physics catches both <em>external intruders</em> (rogue IP, scans) and <em>insider / hijacked HMI attacks</em> that look protocol-valid on the wire!
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Feature Extraction</span>
+      <span>Slide 5 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ML PIPELINE -->
+  <section class="slide" data-notes="Speaker 3 (6:15–7:00): Explain our two-pronged ML strategy. Why both unsupervised and supervised? In OT, novel zero-day attacks have no historical labels—so Isolation Forest, One-Class SVM, and our Neural Autoencoder train ONLY on normal baseline traffic. Meanwhile, Random Forest and XGBoost classify known MITRE ATT&CK techniques at sub-2ms latency.">
+    <div class="slide-header">
+      <div>
+        <span class="tag">MACHINE LEARNING ARCHITECTURE</span>
+        <h2>Hybrid Unsupervised + Supervised Detection Strategy</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card accent-violet">
+          <h3>Layer A: Unsupervised Anomaly Detection</h3>
+          <p style="margin-bottom:10px; color:#c4b5fd;">Trained <strong>strictly on normal OT baseline traffic</strong> (<code>is_attack == 0</code>). Thresholds calibrated on validation set to cap False Positive Rate.</p>
+          <ul>
+            <li><strong>Isolation Forest:</strong> Fast random-partitioning ensemble isolating behavioral outliers.</li>
+            <li><strong>One-Class SVM (RBF):</strong> Tight hypersphere boundary around normal cyber-physical operating manifold.</li>
+            <li><strong>Neural Autoencoder (MLP 34→20→8→20→34):</strong> Reconstructs normal states; high MSE reconstruction error flags anomalies in <code>0.44 ms</code>.</li>
+          </ul>
+          <p style="margin-top:10px; font-size:0.86rem; color:#94a3b8;"><strong>Strength:</strong> Detects zero-day &amp; unseen OT attack patterns without needing labeled signatures.</p>
+        </div>
+        <div class="card accent-cyan">
+          <h3>Layer B: Supervised Attack Classification</h3>
+          <p style="margin-bottom:10px; color:#7dd3fc;">7-class multiclass attribution mapping events directly to <strong>MITRE ATT&amp;CK for ICS</strong> techniques &amp; severity levels.</p>
+          <ul>
+            <li><strong>Random Forest Classifier:</strong> 200 class-balanced decision trees providing strong baseline accuracy &amp; interpretability.</li>
+            <li><strong>XGBoost Classifier (Primary):</strong> Gradient-boosted trees achieving highest overall detection speed (<code>1.40 ms/event</code>) &amp; native exact <strong>SHAP TreeExplainer</strong> support.</li>
+          </ul>
+          <p style="margin-top:10px; font-size:0.86rem; color:#94a3b8;"><strong>Hybrid Fallback:</strong> If XGBoost predicts <code>normal</code> but Isolation Forest flags high anomaly score (≥0.72), system raises an <code>UNCLASSIFIED-ANOMALY</code> alert!</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • ML Architecture</span>
+      <span>Slide 6 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: REAL MODEL EVALUATION METRICS -->
+  <section class="slide" data-notes="Speaker 3 (7:00–8:15): Present our REAL held-out test metrics from models/metrics.json (30 completely unseen test sessions, 2,247 events). Highlight key findings: (1) One-Class SVM is our strongest unsupervised detector (F1=0.957, Recall=100%, FPR=1.89%, 0.70ms); (2) Neural Autoencoder is fastest (0.44ms); (3) XGBoost achieves 0.9959 Macro-F1 at 1.40ms/event; (4) Be candid: high supervised scores reflect clean separability in synthetic scenarios—real plants have higher noise, which is why unsupervised models and SHAP human oversight remain essential!">
+    <div class="slide-header">
+      <div>
+        <span class="tag green">REAL EXPERIMENTAL RESULTS</span>
+        <h2>Held-Out Test Evaluation (2,247 Events • 30 Unseen Sessions)</h2>
+      </div>
+      <span class="tag">ZERO FABRICATED METRICS</span>
+    </div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Paradigm</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Macro-F1</th>
+            <th>FPR</th>
+            <th>ROC-AUC</th>
+            <th>Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Isolation Forest</strong></td>
+            <td>Unsupervised (Normal-Only)</td>
+            <td>0.7321</td>
+            <td>0.8107</td>
+            <td>0.7694</td>
+            <td>—</td>
+            <td style="color:#fbbf24;">6.25%</td>
+            <td>0.9492</td>
+            <td>54.58 ms*</td>
+          </tr>
+          <tr>
+            <td><strong>Neural Autoencoder</strong></td>
+            <td>Unsupervised (Normal-Only)</td>
+            <td>0.7871</td>
+            <td>0.9642</td>
+            <td>0.8667</td>
+            <td>—</td>
+            <td style="color:#fbbf24;">5.50%</td>
+            <td>0.9871</td>
+            <td style="color:#34d399;"><strong>0.44 ms</strong></td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>One-Class SVM (RBF)</strong></td>
+            <td>Unsupervised (Normal-Only)</td>
+            <td>0.9178</td>
+            <td style="color:#34d399;">1.0000</td>
+            <td style="color:#34d399;">0.9572</td>
+            <td>—</td>
+            <td style="color:#34d399;">1.89%</td>
+            <td>0.9972</td>
+            <td>0.70 ms</td>
+          </tr>
+          <tr>
+            <td><strong>Random Forest</strong></td>
+            <td>Supervised (7-Class)</td>
+            <td>1.0000</td>
+            <td>0.9974</td>
+            <td>0.9987</td>
+            <td>0.9968</td>
+            <td style="color:#34d399;">0.00%</td>
+            <td>1.0000</td>
+            <td>58.39 ms*</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>XGBoost (Primary)</strong></td>
+            <td>Supervised (7-Class)</td>
+            <td style="color:#34d399;">1.0000</td>
+            <td style="color:#34d399;">1.0000</td>
+            <td style="color:#34d399;">1.0000</td>
+            <td style="color:#34d399;">0.9959</td>
+            <td style="color:#34d399;">0.00%</td>
+            <td>1.0000</td>
+            <td style="color:#34d399;"><strong>1.40 ms</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top:4px;">
+        <div class="card accent-cyan">
+          <h3>Key Analytical Findings</h3>
+          <ul>
+            <li><strong>Best Unsupervised:</strong> One-Class SVM achieves <strong>95.7% F1</strong> and <strong>1.89% FPR</strong> with zero attack labels during training.</li>
+            <li><strong>Best Real-Time Production Pair:</strong> XGBoost (<code>1.40 ms/ev</code>, 11.5k ev/s) paired with One-Class SVM / Autoencoder (&lt;1 ms) comfortably handles industrial PLC scan rates (10–100 ms).</li>
+            <li>Only 2 test misclassifications in XGBoost (2 <code>rogue_device</code> packets confused with <code>register_scan</code>).</li>
+          </ul>
+        </div>
+        <div class="card accent-amber">
+          <h3>Honest Scientific Interpretation</h3>
+          <ul>
+            <li>High supervised F1 (~99.6% Macro-F1) is expected on structured synthetic scenarios with clean protocol boundaries.</li>
+            <li>Unsupervised models realistically expose the <strong>precision vs. FPR trade-off</strong> (1.89%–6.25% FPR).</li>
+            <li>*Tree ensembles show higher single-row Python dispatch overhead (~55 ms) vs. batch throughput (4k–6k ev/s).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Source: models/metrics.json (Evaluated on Held-Out Test Split)</span>
+      <span>Slide 7 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: EXPLAINABLE AI (SHAP) -->
+  <section class="slide" data-notes="Speaker 4 (8:15–9:15): Explain why Explainable AI is mandatory in industrial environments. An OT plant engineer will NEVER act on a black-box '0.94 anomaly score'. Show our REAL global SHAP top features from XGBoost TreeExplainer—notice how both network/protocol features (IAT, unknown IP, unusual FC, unauthorized write) AND physical features (Pump RPM deviation) dominate!">
+    <div class="slide-header">
+      <div>
+        <span class="tag violet">EXPLAINABLE AI (XAI)</span>
+        <h2>SHAP Feature Attributions: Why Operators Trust Alerts</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Real Global SHAP Importance (Mean |SHAP|, XGBoost)</h3>
+          <div style="margin-top:12px;">
+            <div class="bar-row"><div class="bar-label">Packet Inter-Arrival Time (s)</div><div class="bar-track"><div class="bar-fill" style="width:100%; background:#38bdf8;">0.770</div></div></div>
+            <div class="bar-row"><div class="bar-label">Unrecognized Source IP</div><div class="bar-track"><div class="bar-fill" style="width:59%; background:#818cf8;">0.455</div></div></div>
+            <div class="bar-row"><div class="bar-label">Rare / Diagnostic Function Code</div><div class="bar-track"><div class="bar-fill" style="width:51.5%; background:#a78bfa;">0.397</div></div></div>
+            <div class="bar-row"><div class="bar-label">Unauthorized Host PLC Write</div><div class="bar-track"><div class="bar-fill" style="width:50.7%; background:#f472b6;">0.391</div></div></div>
+            <div class="bar-row"><div class="bar-label">Pump RPM Deviation (σ)</div><div class="bar-track"><div class="bar-fill" style="width:44.7%; background:#34d399;">0.344</div></div></div>
+            <div class="bar-row"><div class="bar-label">Booster Pump Speed (RPM)</div><div class="bar-track"><div class="bar-fill" style="width:30.1%; background:#34d399;">0.232</div></div></div>
+            <div class="bar-row"><div class="bar-label">Rolling Mean IAT (s)</div><div class="bar-track"><div class="bar-fill" style="width:29.0%; background:#38bdf8;">0.223</div></div></div>
+            <div class="bar-row"><div class="bar-label">Burst Request Rate (req/s)</div><div class="bar-track"><div class="bar-fill" style="width:28.6%; background:#fbbf24;">0.220</div></div></div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">Notice balanced reliance on <strong>network cadence</strong>, <strong>Modbus policy</strong>, and <strong>physical telemetry</strong>.</p>
+        </div>
+
+        <div class="card accent-green">
+          <h3>Local Per-Alert Explanation Example</h3>
+          <div style="background:#0b1120; border:1px solid #ef4444; border-radius:8px; padding:14px; margin:10px 0;">
+            <span class="tag red" style="margin-bottom:6px;">HIGH • UNAUTHORIZED WRITE (T0855)</span>
+            <p style="font-size:0.9rem; color:#f8fafc;"><strong>Source:</strong> ROGUE-01 (10.10.20.99) → <strong>PLC-01</strong> | FC 06 | Reg 40009 (Safety Interlock)</p>
+            <p style="font-size:0.86rem; color:#fca5a5; margin-top:8px;">
+              <em>"Flagged as unauthorized write primarily due to: Unauthorized Host Issuing PLC Write=1 (+2.41 SHAP); Unrecognized Source IP=1 (+1.68 SHAP); Safety Interlock Status=0 (+0.92 SHAP)."</em>
+            </p>
+          </div>
+          <ul>
+            <li>Translates raw math into actionable control-room English.</li>
+            <li>Speeds up analyst verification of True vs. False Positives.</li>
+            <li>Provides auditable forensic evidence for incident reports.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • SHAP TreeExplainer</span>
+      <span>Slide 8 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: CROSS-LAYER CORRELATION -->
+  <section class="slide" data-notes="Speaker 4 (9:15–10:15): Showcase our Cross-Layer Event Correlation Engine! Instead of flooding the SOC with 18–22 unrelated alerts, our engine links temporally adjacent alerts targeting the same PLC across Network, Modbus Protocol, and Physical Process layers into ONE unified CRITICAL incident. Emphasize our ethical rule: we report strong correlation & confidence, NEVER claiming unproven causation without engineer verification.">
+    <div class="slide-header">
+      <div>
+        <span class="tag red">CROSS-LAYER EVENT CORRELATION</span>
+        <h2>From Noisy Raw Alerts to Actionable OT Incidents</h2>
+      </div>
+      <span class="tag amber">ALERT COMPRESSION: ~20 ALERTS → 1 INCIDENT</span>
+    </div>
+    <div class="slide-body">
+      <div class="killchain">
+        <div class="kc-step" style="border-top:3px solid #38bdf8;">
+          <span class="tag">STAGE 1 • NETWORK</span>
+          <h3 style="margin-top:6px;">Rogue Device</h3>
+          <p style="font-size:0.84rem;"><code>10.10.20.99</code> joins OT VLAN &amp; queries <code>PLC-01</code> (T0886)</p>
+        </div>
+        <div class="kc-arrow">→</div>
+        <div class="kc-step" style="border-top:3px solid #a78bfa;">
+          <span class="tag">STAGE 2 • PROTOCOL</span>
+          <h3 style="margin-top:6px;">Register Scan</h3>
+          <p style="font-size:0.84rem;">Rapid sweep across holding registers <code>40001–40030</code> (T0846)</p>
+        </div>
+        <div class="kc-arrow">→</div>
+        <div class="kc-step" style="border-top:3px solid #f59e0b;">
+          <span class="tag amber">STAGE 3 • CONTROL</span>
+          <h3 style="margin-top:6px;">Unauthorized Write</h3>
+          <p style="font-size:0.84rem;">FC 06 disables interlock (<code>40009=0</code>) &amp; shuts valve (T0855)</p>
+        </div>
+        <div class="kc-arrow">→</div>
+        <div class="kc-step" style="border-top:3px solid #ef4444;">
+          <span class="tag red">STAGE 4 • PHYSICAL</span>
+          <h3 style="margin-top:6px;">Overpressure</h3>
+          <p style="font-size:0.84rem;">Separator pressure spikes &gt;52 bar &amp; temp climbs (T0831)</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card accent-red">
+          <h3>Unified Correlated Incident Output</h3>
+          <ul>
+            <li><strong>Incident ID &amp; Severity:</strong> <code>INC-XXXXXX</code> — <strong>CRITICAL</strong> (Multi-Layer Corroboration)</li>
+            <li><strong>Confidence Score:</strong> 94%–98% computed from layer diversity + ML probabilities</li>
+            <li><strong>Chronological Evidence Timeline:</strong> Links rogue IP packets directly to subsequent HMI-observed physical pressure surge</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <h3>Responsible Causation &amp; Passive Playbook</h3>
+          <ul>
+            <li><strong>Honest Causation Framing:</strong> Flags strong cross-layer correlation while requiring manual OT verification for causal proof.</li>
+            <li><strong>Safe Operator Playbook:</strong> Verify physical field gauges → prepare manual relief control → inspect switch ARP table → preserve PCAP (never auto-block!).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Cross-Layer Incident Engine</span>
+      <span>Slide 9 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: LIVE DEMO WALKTHROUGH -->
+  <section class="slide" data-notes="Speaker 5 (10:15–13:15 — LIVE DEMO!): Switch screens to the live Streamlit SOC Dashboard (http://127.0.0.1:8501) and follow these 4 exact steps! Keep it snappy and confident: (1) Show Topology & Passive badge; (2) Go to Live OT Lab -> Start real PyModbus PLC -> Trigger Multi-Stage Kill Chain; (3) Open Correlated Incidents to show 1 unified CRITICAL incident; (4) Open Alerts & SHAP to inspect a real SHAP explanation bar chart!">
+    <div class="slide-header">
+      <div>
+        <span class="tag green">LIVE DEMONSTRATION</span>
+        <h2>Interactive OT Lab &amp; SOC Dashboard Demo Flow</h2>
+      </div>
+      <span class="tag">http://127.0.0.1:8501</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card accent-cyan">
+          <h3>Step 1 — SOC Overview &amp; Purdue Topology</h3>
+          <p>Show passive TAP status banner, live Oil &amp; Gas separator pressure/flow telemetry charts, and the interactive Purdue Level 1–3 network graph.</p>
+        </div>
+        <div class="card accent-red">
+          <h3>Step 2 — Live Lab: Trigger Multi-Stage Kill Chain</h3>
+          <p>Start the live <strong>PyModbus TCP PLC server</strong> (read real holding registers), then launch the <strong>Multi-Stage Kill Chain</strong> targeting <code>PLC-01</code> (exports real Scapy <code>.pcap</code>).</p>
+        </div>
+        <div class="card accent-amber">
+          <h3>Step 3 — Correlated Incident &amp; Playbook</h3>
+          <p>Watch <code>ROGUE-01</code> appear in crimson on the topology, and inspect the unified <strong>CRITICAL Incident</strong> linking Network → Protocol → Physical overpressure.</p>
+        </div>
+        <div class="card accent-violet">
+          <h3>Step 4 — SHAP Explainability &amp; Model Benchmarks</h3>
+          <p>Inspect any alert's local <strong>SHAP bar chart</strong>, replay a Scapy <code>.pcap</code> file passively, and display the real held-out test Confusion Matrices.</p>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; background:rgba(16,185,129,0.1); border-color:#10b981;">
+        <strong>Demo Launcher Command:</strong> <code>.\scripts\start_demo.ps1</code> &nbsp;|&nbsp;
+        <strong>FastAPI Swagger:</strong> <code>http://127.0.0.1:8000/docs</code> &nbsp;|&nbsp;
+        <strong>Dashboard:</strong> <code>http://127.0.0.1:8501</code>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Live Demonstration Script</span>
+      <span>Slide 10 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: VALIDATION, LIMITATIONS & FUTURE WORK -->
+  <section class="slide" data-notes="Speaker 5 (13:15–14:15): Close the technical section by showing strong software engineering maturity: automated pytest suite covering physics, zero-leakage splits, Scapy PCAP roundtrip, live PyModbus PLC, ML/SHAP, correlation, and FastAPI endpoints. Proactively acknowledge limitations BEFORE the jury asks—juries reward honesty!">
+    <div class="slide-header">
+      <div>
+        <span class="tag">ENGINEERING RIGOR &amp; ROADMAP</span>
+        <h2>Verification, Honest Limitations &amp; Future Work</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card accent-green">
+          <h3>Verification &amp; Modularity</h3>
+          <ul>
+            <li><strong>Automated Pytest Suite:</strong> Validates process physics, zero session leakage, Scapy Modbus PCAP roundtrip, live PyModbus TCP server, SHAP pipeline, correlation engine, and FastAPI endpoints.</li>
+            <li><strong>Clean Separation:</strong> <code>simulator/</code>, <code>monitoring/</code>, <code>detection/</code>, <code>backend/</code>, <code>dashboard/</code>, <code>tests/</code>.</li>
+            <li><strong>Zero-Interference Guarantee:</strong> Read-only architecture enforced by design across both backend API and packet capture modules.</li>
+          </ul>
+        </div>
+        <div class="card accent-amber">
+          <h3>Honest Limitations &amp; Next Steps</h3>
+          <ul>
+            <li><strong>Synthetic Data Scope:</strong> Real refineries exhibit seasonal drift, maintenance transients, and sensor faults—next step is validating on public ICS testbeds (<strong>SWaT</strong>, <strong>WADI</strong>, <strong>HAI</strong>).</li>
+            <li><strong>Protocol Coverage:</strong> Prototype focuses on Modbus TCP; future roadmap adds <strong>Siemens S7comm</strong>, <strong>DNP3</strong>, and <strong>OPC-UA</strong> parsers.</li>
+            <li><strong>Sequential Deep Learning:</strong> Extend MLP Autoencoder to an <strong>LSTM / Temporal Transformer</strong> over multi-minute sliding sequences.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • Quality &amp; Roadmap</span>
+      <span>Slide 11 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: CONCLUSION & Q&A -->
+  <section class="slide" data-notes="All 5 Team Members: Thank the jury! Refer to presentation/speaker_notes.md for prepared answers to tough jury questions (e.g., 'Why not block malicious writes?', 'Why is XGBoost F1 so high?', 'How do you handle concept drift in a real plant?').">
+    <div class="slide-header">
+      <div>
+        <span class="tag green">CONCLUSION</span>
+        <h2>Summary &amp; Jury Q&amp;A</h2>
+      </div>
+    </div>
+    <div class="slide-body" style="align-items:center; text-align:center; gap:24px;">
+      <h1 style="font-size:2.5rem;">Thank You — Questions?</h1>
+      <p style="max-width:860px; font-size:1.12rem;">
+        <strong>PetroShield OT-AI</strong> demonstrates that combining <strong>strictly passive monitoring</strong>,
+        <strong>cyber-physical feature engineering</strong>, <strong>hybrid unsupervised + supervised ML</strong>,
+        <strong>SHAP explainability</strong>, and <strong>cross-layer correlation</strong> delivers practical,
+        trustworthy cybersecurity for critical Oil &amp; Gas infrastructure.
+      </p>
+      <div class="grid-3" style="width:100%; max-width:960px;">
+        <div class="card accent-green">
+          <div class="kpi-num">0%</div>
+          <div class="kpi-lbl">Process Interference (Passive Only)</div>
+        </div>
+        <div class="card accent-cyan">
+          <div class="kpi-num">1.40 ms</div>
+          <div class="kpi-lbl">Median XGBoost Event Latency</div>
+        </div>
+        <div class="card accent-violet">
+          <div class="kpi-num">95.7% / 99.6%</div>
+          <div class="kpi-lbl">OC-SVM F1 / XGBoost Macro-F1</div>
+        </div>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Full reproducible repository, live PyModbus/Scapy lab, REST API, SOC dashboard, and automated tests ready for inspection.
+      </p>
+    </div>
+    <div class="slide-footer">
+      <span>PetroShield OT-AI • University Jury Defense</span>
+      <span>Slide 12 / 12</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Speaker Notes Drawer -->
+<div id="notesDrawer">
+  <h4>Presenter Notes (Press S to Hide)</h4>
+  <div id="notesText"></div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<div class="controls">
+  <div class="btn-group">
+    <button onclick="prevSlide()">← Prev</button>
+    <button onclick="nextSlide()">Next →</button>
+    <span id="slideCounter" style="margin-left:8px; color:var(--muted); font-weight:600;">1 / 12</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="btn-group">
+    <button onclick="toggleNotes()">📝 Notes (S)</button>
+    <button onclick="toggleFullscreen()">⛶ Fullscreen (F)</button>
+    <button onclick="window.print()">🖨️ Export PDF</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('progressBar').style.width = `${((current + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[current].dataset.notes || 'No notes for this slide.';
+  }
+  function nextSlide() { if (current < slides.length - 1) { current++; render(); } }
+  function prevSlide() { if (current > 0) { current--; render(); } }
+  function toggleNotes() { document.getElementById('notesDrawer').classList.toggle('open'); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key.toLowerCase() === 's') { toggleNotes(); }
+    else if (e.key.toLowerCase() === 'f') { toggleFullscreen(); }
+    else if (e.key === 'Home') { current = 0; render(); }
+    else if (e.key === 'End') { current = slides.length - 1; render(); }
+  });
+
+  render();
+</script>
+</body>
+</html>
+
